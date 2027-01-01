@@ -1,32 +1,94 @@
 "use client";
 
 import { useRef, useState } from "react";
-import {
-  Bookmark,
-  Heart,
-  MessageCircle,
-  MoreVertical,
-  Plus,
-  Send,
-  SlidersHorizontal,
-} from "lucide-react";
+import { Lock } from "lucide-react";
 import {
   motion,
   useMotionValueEvent,
   useScroll,
   useTransform,
+  type MotionValue,
 } from "framer-motion";
 import { SectionMeta } from "@/components/pf/section-meta";
-import { reels } from "@/lib/content";
+import { showcaseSites } from "@/lib/content";
 
-// Scroll stops for the pinned 1800px reel stage at a 900px viewport.
-// Each reel holds for ~300px then eases to the next one over ~300px.
+// Scroll stops for the pinned 1800px showcase stage at a 900px viewport.
+// Each site holds for ~300px then eases to the next one over ~300px.
 const TRACK_STOPS = [
   0, 0.3067, 0.3622, 0.4178, 0.4733, 0.64, 0.6956, 0.7511, 0.8067, 1,
 ];
 const TRACK_Y = [
   0, 0, -437, -612, -634, -634, -1104, -1250, -1268, -1268,
 ];
+
+// Portion of the section scroll where each site is pinned in the phone.
+const DWELLS: [number, number][] = [
+  [0, 0.3067],
+  [0.4733, 0.64],
+  [0.8067, 1],
+];
+
+// Phone screen inner size in CSS pixels.
+const SCREEN_W = 306;
+const SCREEN_H = 634;
+
+type Site = (typeof showcaseSites)[number];
+
+function SiteSlide({
+  site,
+  progress,
+  dwell,
+  index,
+  active,
+}: {
+  site: Site;
+  progress: MotionValue<number>;
+  dwell: [number, number];
+  index: number;
+  active: number;
+}) {
+  // Scroll the tall page screenshot inside the phone during its pinned dwell.
+  const distance = Math.max(
+    0,
+    (SCREEN_W * site.height) / site.width - SCREEN_H,
+  );
+  const [start, end] = dwell;
+  const span = end - start;
+  // Ease-in-out curve so the page starts and settles gently.
+  const ease = [0, 0.08, 0.32, 0.68, 0.92, 1];
+  const stops =
+    start === 0
+      ? [0, span * 0.2, span * 0.4, span * 0.6, span * 0.8, end]
+      : [
+          0,
+          start,
+          start + span * 0.2,
+          start + span * 0.4,
+          start + span * 0.6,
+          start + span * 0.8,
+          end,
+        ];
+  const values =
+    start === 0
+      ? ease.map((e) => -e * distance)
+      : [0, 0, ...ease.slice(1).map((e) => -e * distance)];
+  const y = useTransform(progress, stops, values);
+
+  return (
+    <div className="pf-phone-slide" aria-hidden={index !== active}>
+      <motion.img
+        src={site.image}
+        alt={`${site.name} — ${site.caption}`}
+        width={site.width}
+        height={site.height}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        style={{ y }}
+      />
+    </div>
+  );
+}
 
 export function Reels() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -42,14 +104,14 @@ export function Reels() {
     setActive((prev) => (prev === next ? prev : next));
   });
 
-  const reel = reels[active];
+  const site = showcaseSites[active];
 
   return (
     <section
       ref={sectionRef}
       className="pf-reels"
       id="reels"
-      aria-label="Short-form reels"
+      aria-label="Website showcase"
     >
       <div className="pf-reels-stage">
         <SectionMeta
@@ -73,54 +135,26 @@ export function Reels() {
 
             <div className="pf-phone-screen">
               <motion.div className="pf-phone-track" style={{ y: trackY }}>
-                {reels.map((r, i) => (
-                  <div key={r.video} className="pf-phone-slide">
-                    <video
-                      src={r.video}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      aria-hidden={i !== active}
-                    />
-                  </div>
+                {showcaseSites.map((s, i) => (
+                  <SiteSlide
+                    key={s.image}
+                    site={s}
+                    progress={scrollYProgress}
+                    dwell={DWELLS[i]}
+                    index={i}
+                    active={active}
+                  />
                 ))}
               </motion.div>
 
-              <div className="pf-phone-top">
-                <Plus size={18} aria-hidden="true" />
-                <span className="pf-phone-tabs">
-                  <b>Reels</b>
-                  <span>Friends</span>
-                </span>
-                <SlidersHorizontal size={17} aria-hidden="true" />
-              </div>
-
-              <div className="pf-phone-rail">
-                <span className="pf-phone-rail-item">
-                  <Heart aria-hidden="true" />
-                  {reel.likes}
-                </span>
-                <span className="pf-phone-rail-item">
-                  <MessageCircle aria-hidden="true" />
-                  {reel.comments}
-                </span>
-                <span className="pf-phone-rail-item">
-                  <Send aria-hidden="true" />
-                  {reel.shares}
-                </span>
-                <span className="pf-phone-rail-item">
-                  <Bookmark aria-hidden="true" />
-                </span>
-                <span className="pf-phone-rail-item">
-                  <MoreVertical aria-hidden="true" />
-                </span>
+              <div className="pf-browser-bar">
+                <Lock size={9} strokeWidth={2.2} aria-hidden="true" />
+                <span>{site.domain}</span>
               </div>
 
               <div className="pf-phone-caption">
-                <strong>{reel.handle}</strong>
-                <p>{reel.caption}</p>
+                <strong>{site.name}</strong>
+                <p>{site.caption}</p>
               </div>
             </div>
           </div>

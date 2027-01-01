@@ -71,30 +71,30 @@ export const workMarquee = {
   right: "2026",
 };
 
-export const reels = [
+export const showcaseSites = [
   {
-    video: "/ref/reel-1.mp4",
-    handle: "@rm.smartredirects",
-    caption: "Every 404 caught before it ranks.",
-    likes: "12.4k",
-    comments: "186",
-    shares: "342",
+    name: "ByteSpace",
+    domain: "bytespace-new-weld.vercel.app",
+    image: "/sites/bytespace.webp",
+    width: 612,
+    height: 3295,
+    caption: "Course marketplace with auth & archive",
   },
   {
-    video: "/ref/reel-2.mp4",
-    handle: "@metricmonitor",
-    caption: "Traffic drops, your phone rings.",
-    likes: "8.1k",
-    comments: "94",
-    shares: "210",
+    name: "Fidalgo",
+    domain: "fidalgo-iota.vercel.app",
+    image: "/sites/fidalgo.webp",
+    width: 612,
+    height: 2982,
+    caption: "Luxury patisserie storefront",
   },
   {
-    video: "/ref/reel-3.mp4",
-    handle: "@seopulse",
-    caption: "One health score per site, live.",
-    likes: "21.6k",
-    comments: "204",
-    shares: "540",
+    name: "Tastyc",
+    domain: "tastyc-five.vercel.app",
+    image: "/sites/tastyc.webp",
+    width: 612,
+    height: 2825,
+    caption: "Fine dining restaurant experience",
   },
 ];
 

@@ -73,12 +73,12 @@ export const workMarquee = {
 
 export const showcaseSites = [
   {
-    name: "ByteSpace",
-    domain: "bytespace-new-weld.vercel.app",
-    image: "/sites/bytespace.webp",
+    name: "SEOPulse AI",
+    domain: "seopulse.vercel.app",
+    image: "/sites/seopulse.webp",
     width: 612,
-    height: 3295,
-    caption: "Course marketplace with auth & archive",
+    height: 4080,
+    caption: "AI-powered SEO content optimizer",
   },
   {
     name: "Fidalgo",

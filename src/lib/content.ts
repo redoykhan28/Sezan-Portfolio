@@ -73,14 +73,6 @@ export const workMarquee = {
 
 export const showcaseSites = [
   {
-    name: "SEOPulse AI",
-    domain: "seopulse.vercel.app",
-    image: "/sites/seopulse.webp",
-    width: 612,
-    height: 4080,
-    caption: "AI-powered SEO content optimizer",
-  },
-  {
     name: "Fidalgo",
     domain: "fidalgo-iota.vercel.app",
     image: "/sites/fidalgo.webp",
@@ -95,6 +87,14 @@ export const showcaseSites = [
     width: 612,
     height: 2825,
     caption: "Fine dining restaurant experience",
+  },
+  {
+    name: "SEOPulse AI",
+    domain: "seopulse.vercel.app",
+    image: "/sites/seopulse.webp",
+    width: 612,
+    height: 4080,
+    caption: "AI-powered SEO content optimizer",
   },
 ];
 

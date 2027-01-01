@@ -99,13 +99,17 @@ export const showcaseSites = [
 ];
 
 export const serviceMedia: { type: "single" | "triple"; images: string[] }[] = [
-  { type: "single", images: ["/ref/svc-1.jpg"] },
+  { type: "single", images: ["/services/wordpress.jpg"] },
   {
     type: "triple",
-    images: ["/ref/svc-2.jpg", "/ref/svc-2.jpg", "/ref/svc-2.jpg"],
+    images: [
+      "/services/frontend.jpg",
+      "/services/frontend.jpg",
+      "/services/frontend.jpg",
+    ],
   },
-  { type: "single", images: ["/ref/svc-3.jpg"] },
-  { type: "single", images: ["/ref/svc-4.jpg"] },
+  { type: "single", images: ["/services/backend.jpg"] },
+  { type: "single", images: ["/services/seo.jpg"] },
 ];
 
 export const aboutCredits = [

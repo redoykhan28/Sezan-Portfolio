@@ -103,9 +103,9 @@ export const serviceMedia: { type: "single" | "triple"; images: string[] }[] = [
   {
     type: "triple",
     images: [
-      "/services/frontend.jpg",
-      "/services/frontend.jpg",
-      "/services/frontend.jpg",
+      "/services/frontend-1.jpg",
+      "/services/frontend-2.jpg",
+      "/services/frontend-3.jpg",
     ],
   },
   { type: "single", images: ["/services/backend.jpg"] },
